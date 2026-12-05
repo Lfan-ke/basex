@@ -19,10 +19,7 @@ import {
 }
 
 options(
-  link: {
-    "js": {
-      "exports": [ "rows", "show", "bech32", "alphabets" ],
-      "format": "esm",
-    },
-  },
+  link: { "js": { "format": "esm" } },
 )
+
+pkgtype(kind: "foreign_library")

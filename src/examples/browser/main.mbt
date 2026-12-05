@@ -43,18 +43,21 @@ fn encoded(kind : String, b : Bytes) -> String raise @moonbase.Malformed {
 
 ///|
 /// The showcase's result for `kind` over the UTF-8 of `text`.
+#export_name("show")
 pub fn show(kind : String, text : String) -> String {
   result(() => encoded(kind, @utf8.encode(text)))
 }
 
 ///|
 /// A Bech32 string with the human-readable part `hrp`.
+#export_name("bech32")
 pub fn bech32(hrp : String, text : String) -> String {
   result(() => @bech32.encode(hrp, @utf8.encode(text)))
 }
 
 ///|
 /// The playground's rows: one label and one string per encoding.
+#export_name("rows")
 pub fn rows(text : String) -> String {
   let b = @utf8.encode(text)
   let hrp = "moonbase"
@@ -95,6 +98,7 @@ fn letters(a : @moonbase.Alphabet) -> String {
 ///|
 /// The alphabets the showcase draws digit tables from. Bech32's is read off an
 /// encoding of the thirty-two five-bit values in order.
+#export_name("alphabets")
 pub fn alphabets() -> String {
   let words = Bytes::makei(32, i => i.to_byte())
   let spelled = @bech32.encode_words("a", words) catch { _ => "" }
