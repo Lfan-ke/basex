@@ -117,10 +117,10 @@ fn sextets_of(lookup : Array[Int32]) -> Sextets? {
     offset: vector(offset_bytes),
     first: vector(first_bytes),
     span: vector(span_bytes),
-    stray_a: @v128.i8x16_splat((marks[0] & 0xFF).to_byte()),
-    shift_a: @v128.i8x16_splat((shifts[0] & 0xFF).to_byte()),
-    stray_b: @v128.i8x16_splat((marks[1] & 0xFF).to_byte()),
-    shift_b: @v128.i8x16_splat((shifts[1] & 0xFF).to_byte()),
+    stray_a: @simd.i8x16_splat((marks[0] & 0xFF).to_byte()),
+    shift_a: @simd.i8x16_splat((shifts[0] & 0xFF).to_byte()),
+    stray_b: @simd.i8x16_splat((marks[1] & 0xFF).to_byte()),
+    shift_b: @simd.i8x16_splat((shifts[1] & 0xFF).to_byte()),
     one_stray: strays.length() >= 1,
     two_strays: strays.length() == 2,
   })
@@ -133,29 +133,29 @@ fn sextets_of(lookup : Array[Int32]) -> Sextets? {
 #inline
 #warnings("-14")
 fn sextets_to_bytes(sextets : V128) -> V128 {
-  let groups = @v128.v128_or_(
-    @v128.v128_or_(
-      @v128.i32x4_shl(
-        @v128.v128_and_(sextets, @v128.i32x4_splat(0x0000003F)),
+  let groups = @simd.v128_or_(
+    @simd.v128_or_(
+      @simd.i32x4_shl(
+        @simd.v128_and_(sextets, @simd.i32x4_splat(0x0000003F)),
         18,
       ),
-      @v128.i32x4_shl(
-        @v128.v128_and_(sextets, @v128.i32x4_splat(0x00003F00)),
+      @simd.i32x4_shl(
+        @simd.v128_and_(sextets, @simd.i32x4_splat(0x00003F00)),
         4,
       ),
     ),
-    @v128.v128_or_(
-      @v128.i32x4_shr_u(
-        @v128.v128_and_(sextets, @v128.i32x4_splat(0x003F0000)),
+    @simd.v128_or_(
+      @simd.i32x4_shr_u(
+        @simd.v128_and_(sextets, @simd.i32x4_splat(0x003F0000)),
         10,
       ),
-      @v128.i32x4_shr_u(
-        @v128.v128_and_(sextets, @v128.i32x4_splat(0x3F000000)),
+      @simd.i32x4_shr_u(
+        @simd.v128_and_(sextets, @simd.i32x4_splat(0x3F000000)),
         24,
       ),
     ),
   )
-  @v128.i8x16_shuffle(
+  @simd.i8x16_shuffle(
     groups, groups, 2, 1, 0, 6, 5, 4, 10, 9, 8, 14, 13, 12, 0, 0, 0, 0,
   )
 }
@@ -216,33 +216,33 @@ pub fn unpack_ascii(
   let mut index = 0
   let mut written = 0
   while index + 16 <= length && out.length() - written >= 16 {
-    let ascii = @v128.i8x16_narrow_i16x8_u(
-      @v128.v128_load_i16x8(src, base + index),
-      @v128.v128_load_i16x8(src, base + index + 8),
+    let ascii = @simd.i8x16_narrow_i16x8_u(
+      @simd.v128_load_i16x8(src, base + index),
+      @simd.v128_load_i16x8(src, base + index + 8),
     )
-    let mut class = @v128.i8x16_shr_u(ascii, 4)
+    let mut class = @simd.i8x16_shr_u(ascii, 4)
     if one_stray {
-      class = @v128.i8x16_add(
+      class = @simd.i8x16_add(
         class,
-        @v128.v128_and_(@v128.i8x16_eq(ascii, stray_a), shift_a),
+        @simd.v128_and_(@simd.i8x16_eq(ascii, stray_a), shift_a),
       )
     }
     if two_strays {
-      class = @v128.i8x16_add(
+      class = @simd.i8x16_add(
         class,
-        @v128.v128_and_(@v128.i8x16_eq(ascii, stray_b), shift_b),
+        @simd.v128_and_(@simd.i8x16_eq(ascii, stray_b), shift_b),
       )
     }
-    let inside = @v128.i8x16_lt_u(
-      @v128.i8x16_sub(ascii, @v128.i8x16_swizzle(first, class)),
-      @v128.i8x16_swizzle(span, class),
+    let inside = @simd.i8x16_lt_u(
+      @simd.i8x16_sub(ascii, @simd.i8x16_swizzle(first, class)),
+      @simd.i8x16_swizzle(span, class),
     )
-    guard @v128.i8x16_all_true(inside) else { break }
-    @v128.v128_store(
+    guard @simd.i8x16_all_true(inside) else { break }
+    @simd.v128_store(
       out,
       written,
       sextets_to_bytes(
-        @v128.i8x16_sub(ascii, @v128.i8x16_swizzle(offset, class)),
+        @simd.i8x16_sub(ascii, @simd.i8x16_swizzle(offset, class)),
       ),
     )
     index = index + 16

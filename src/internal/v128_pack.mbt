@@ -16,7 +16,7 @@ fn write_code_unit(out : FixedArray[Byte], offset : Int32, code : Byte) -> Unit 
 #inline
 #warnings("-14")
 fn join(a : V128, b : V128, c : V128, d : V128) -> V128 {
-  @v128.v128_or_(@v128.v128_or_(a, b), @v128.v128_or_(c, d))
+  @simd.v128_or_(@simd.v128_or_(a, b), @simd.v128_or_(c, d))
 }
 
 ///|
@@ -57,10 +57,10 @@ fn masks() -> (V128, V128) {
 #warnings("-14")
 fn block1(lanes : V128) -> V128 {
   join(
-    @v128.v128_and_(@v128.i32x4_shr_u(lanes, 31), @v128.i32x4_splat(0x00000001)),
-    @v128.v128_and_(@v128.i32x4_shr_u(lanes, 22), @v128.i32x4_splat(0x00000100)),
-    @v128.v128_and_(@v128.i32x4_shr_u(lanes, 13), @v128.i32x4_splat(0x00010000)),
-    @v128.v128_and_(@v128.i32x4_shr_u(lanes, 4), @v128.i32x4_splat(0x01000000)),
+    @simd.v128_and_(@simd.i32x4_shr_u(lanes, 31), @simd.i32x4_splat(0x00000001)),
+    @simd.v128_and_(@simd.i32x4_shr_u(lanes, 22), @simd.i32x4_splat(0x00000100)),
+    @simd.v128_and_(@simd.i32x4_shr_u(lanes, 13), @simd.i32x4_splat(0x00010000)),
+    @simd.v128_and_(@simd.i32x4_shr_u(lanes, 4), @simd.i32x4_splat(0x01000000)),
   )
 }
 
@@ -71,10 +71,10 @@ fn block1(lanes : V128) -> V128 {
 #warnings("-14")
 fn block2(lanes : V128) -> V128 {
   join(
-    @v128.v128_and_(@v128.i32x4_shr_u(lanes, 30), @v128.i32x4_splat(0x00000003)),
-    @v128.v128_and_(@v128.i32x4_shr_u(lanes, 20), @v128.i32x4_splat(0x00000300)),
-    @v128.v128_and_(@v128.i32x4_shr_u(lanes, 10), @v128.i32x4_splat(0x00030000)),
-    @v128.v128_and_(lanes, @v128.i32x4_splat(0x03000000)),
+    @simd.v128_and_(@simd.i32x4_shr_u(lanes, 30), @simd.i32x4_splat(0x00000003)),
+    @simd.v128_and_(@simd.i32x4_shr_u(lanes, 20), @simd.i32x4_splat(0x00000300)),
+    @simd.v128_and_(@simd.i32x4_shr_u(lanes, 10), @simd.i32x4_splat(0x00030000)),
+    @simd.v128_and_(lanes, @simd.i32x4_splat(0x03000000)),
   )
 }
 
@@ -87,10 +87,10 @@ fn block2(lanes : V128) -> V128 {
 #warnings("-14")
 fn block3(lanes : V128) -> V128 {
   join(
-    @v128.v128_and_(@v128.i32x4_shr_u(lanes, 29), @v128.i32x4_splat(0x00000007)),
-    @v128.v128_and_(@v128.i32x4_shr_u(lanes, 18), @v128.i32x4_splat(0x00000700)),
-    @v128.v128_and_(@v128.i32x4_shr_u(lanes, 7), @v128.i32x4_splat(0x00070000)),
-    @v128.v128_and_(@v128.i32x4_shl(lanes, 4), @v128.i32x4_splat(0x07000000)),
+    @simd.v128_and_(@simd.i32x4_shr_u(lanes, 29), @simd.i32x4_splat(0x00000007)),
+    @simd.v128_and_(@simd.i32x4_shr_u(lanes, 18), @simd.i32x4_splat(0x00000700)),
+    @simd.v128_and_(@simd.i32x4_shr_u(lanes, 7), @simd.i32x4_splat(0x00070000)),
+    @simd.v128_and_(@simd.i32x4_shl(lanes, 4), @simd.i32x4_splat(0x07000000)),
   )
 }
 
@@ -101,10 +101,10 @@ fn block3(lanes : V128) -> V128 {
 #warnings("-14")
 fn block5(lanes : V128) -> V128 {
   join(
-    @v128.v128_and_(@v128.i32x4_shr_u(lanes, 27), @v128.i32x4_splat(0x0000001F)),
-    @v128.v128_and_(@v128.i32x4_shr_u(lanes, 14), @v128.i32x4_splat(0x00001F00)),
-    @v128.v128_and_(@v128.i32x4_shr_u(lanes, 1), @v128.i32x4_splat(0x001F0000)),
-    @v128.v128_and_(@v128.i32x4_shl(lanes, 12), @v128.i32x4_splat(0x1F000000)),
+    @simd.v128_and_(@simd.i32x4_shr_u(lanes, 27), @simd.i32x4_splat(0x0000001F)),
+    @simd.v128_and_(@simd.i32x4_shr_u(lanes, 14), @simd.i32x4_splat(0x00001F00)),
+    @simd.v128_and_(@simd.i32x4_shr_u(lanes, 1), @simd.i32x4_splat(0x001F0000)),
+    @simd.v128_and_(@simd.i32x4_shl(lanes, 12), @simd.i32x4_splat(0x1F000000)),
   )
 }
 
@@ -115,10 +115,10 @@ fn block5(lanes : V128) -> V128 {
 #warnings("-14")
 fn block6(lanes : V128) -> V128 {
   join(
-    @v128.v128_and_(@v128.i32x4_shr_u(lanes, 26), @v128.i32x4_splat(0x0000003F)),
-    @v128.v128_and_(@v128.i32x4_shr_u(lanes, 12), @v128.i32x4_splat(0x00003F00)),
-    @v128.v128_and_(@v128.i32x4_shl(lanes, 2), @v128.i32x4_splat(0x003F0000)),
-    @v128.v128_and_(@v128.i32x4_shl(lanes, 16), @v128.i32x4_splat(0x3F000000)),
+    @simd.v128_and_(@simd.i32x4_shr_u(lanes, 26), @simd.i32x4_splat(0x0000003F)),
+    @simd.v128_and_(@simd.i32x4_shr_u(lanes, 12), @simd.i32x4_splat(0x00003F00)),
+    @simd.v128_and_(@simd.i32x4_shl(lanes, 2), @simd.i32x4_splat(0x003F0000)),
+    @simd.v128_and_(@simd.i32x4_shl(lanes, 16), @simd.i32x4_splat(0x3F000000)),
   )
 }
 
@@ -201,22 +201,22 @@ fn pack_nibbles(input : BytesView, digits : Array[Char], pad : Bool) -> String? 
   let mut written = 0
   while at + 16 <= length {
     let window = data.unsafe_extract_v128_aligned(start + at)
-    let high = @v128.i8x16_shr_u(window, 4)
-    let low = @v128.v128_and_(window, @v128.i8x16_splat(0x0F))
+    let high = @simd.i8x16_shr_u(window, 4)
+    let low = @simd.v128_and_(window, @simd.i8x16_splat(0x0F))
     // Source byte k becomes the characters at 2k (its high nibble) and 2k + 1
     // (its low nibble), so the two halves of the output are one shuffle each.
-    let first = @v128.i8x16_shuffle(
+    let first = @simd.i8x16_shuffle(
       high, low, 0, 16, 1, 17, 2, 18, 3, 19, 4, 20, 5, 21, 6, 22, 7, 23,
     )
-    let second = @v128.i8x16_shuffle(
+    let second = @simd.i8x16_shuffle(
       high, low, 8, 24, 9, 25, 10, 26, 11, 27, 12, 28, 13, 29, 14, 30, 15, 31,
     )
-    let left = @v128.i8x16_swizzle(table, first)
-    let right = @v128.i8x16_swizzle(table, second)
-    @v128.v128_store(out, written, @v128.i16x8_extend_low_i8x16_u(left))
-    @v128.v128_store(out, written + 16, @v128.i16x8_extend_high_i8x16_u(left))
-    @v128.v128_store(out, written + 32, @v128.i16x8_extend_low_i8x16_u(right))
-    @v128.v128_store(out, written + 48, @v128.i16x8_extend_high_i8x16_u(right))
+    let left = @simd.i8x16_swizzle(table, first)
+    let right = @simd.i8x16_swizzle(table, second)
+    @simd.v128_store(out, written, @simd.i16x8_extend_low_i8x16_u(left))
+    @simd.v128_store(out, written + 16, @simd.i16x8_extend_high_i8x16_u(left))
+    @simd.v128_store(out, written + 32, @simd.i16x8_extend_low_i8x16_u(right))
+    @simd.v128_store(out, written + 48, @simd.i16x8_extend_high_i8x16_u(right))
     at = at + 16
     written = written + 64
   }
@@ -237,10 +237,10 @@ fn window_of(
   keep : V128,
   take : V128,
 ) -> V128 {
-  let lanes = @v128.i8x16_swizzle(window, gather)
+  let lanes = @simd.i8x16_swizzle(window, gather)
   if odd {
-    let shifted = @v128.i32x4_shl(lanes, 4)
-    @v128.v128_or_(@v128.v128_and_(lanes, keep), @v128.v128_and_(shifted, take))
+    let shifted = @simd.i32x4_shl(lanes, 4)
+    @simd.v128_or_(@simd.v128_and_(lanes, keep), @simd.v128_and_(shifted, take))
   } else {
     lanes
   }
@@ -300,8 +300,8 @@ fn fill1(
       fifteen,
       tail_single,
     )
-    @v128.v128_store(out, written, @v128.i16x8_extend_low_i8x16_u(text))
-    @v128.v128_store(out, written + 16, @v128.i16x8_extend_high_i8x16_u(text))
+    @simd.v128_store(out, written, @simd.i16x8_extend_low_i8x16_u(text))
+    @simd.v128_store(out, written + 16, @simd.i16x8_extend_high_i8x16_u(text))
     at = at + 2
     written = written + 32
   }
@@ -362,8 +362,8 @@ fn fill2(
       fifteen,
       tail_single,
     )
-    @v128.v128_store(out, written, @v128.i16x8_extend_low_i8x16_u(text))
-    @v128.v128_store(out, written + 16, @v128.i16x8_extend_high_i8x16_u(text))
+    @simd.v128_store(out, written, @simd.i16x8_extend_low_i8x16_u(text))
+    @simd.v128_store(out, written + 16, @simd.i16x8_extend_high_i8x16_u(text))
     at = at + 4
     written = written + 32
   }
@@ -424,8 +424,8 @@ fn fill3(
       fifteen,
       tail_single,
     )
-    @v128.v128_store(out, written, @v128.i16x8_extend_low_i8x16_u(text))
-    @v128.v128_store(out, written + 16, @v128.i16x8_extend_high_i8x16_u(text))
+    @simd.v128_store(out, written, @simd.i16x8_extend_low_i8x16_u(text))
+    @simd.v128_store(out, written + 16, @simd.i16x8_extend_high_i8x16_u(text))
     at = at + 6
     written = written + 32
   }
@@ -486,8 +486,8 @@ fn fill5(
       fifteen,
       tail_single,
     )
-    @v128.v128_store(out, written, @v128.i16x8_extend_low_i8x16_u(text))
-    @v128.v128_store(out, written + 16, @v128.i16x8_extend_high_i8x16_u(text))
+    @simd.v128_store(out, written, @simd.i16x8_extend_low_i8x16_u(text))
+    @simd.v128_store(out, written + 16, @simd.i16x8_extend_high_i8x16_u(text))
     at = at + 10
     written = written + 32
   }
@@ -548,8 +548,8 @@ fn fill6(
       fifteen,
       tail_single,
     )
-    @v128.v128_store(out, written, @v128.i16x8_extend_low_i8x16_u(text))
-    @v128.v128_store(out, written + 16, @v128.i16x8_extend_high_i8x16_u(text))
+    @simd.v128_store(out, written, @simd.i16x8_extend_low_i8x16_u(text))
+    @simd.v128_store(out, written + 16, @simd.i16x8_extend_high_i8x16_u(text))
     at = at + 12
     written = written + 32
   }

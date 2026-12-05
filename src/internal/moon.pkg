@@ -8,7 +8,7 @@
 // package reach the kernel without the root having to re-export it.
 import {
   "moonbitstack/moonbase",
-  "moonbitlang/core/v128",
+  "moonbitlang/core/simd",
 }
 
 // The vector path is compiled out on the backends without 128-bit lanes, which

@@ -7,7 +7,7 @@
 #inline
 #warnings("-14")
 fn vector(bytes : Array[Byte]) -> V128 {
-  @v128.v128_load(FixedArray::from_array(bytes), 0)
+  @simd.v128_load(FixedArray::from_array(bytes), 0)
 }
 
 ///|
@@ -140,17 +140,17 @@ fn naming_of(digits : Array[Char], base : Int32) -> Naming? {
   }
   Some(Naming::{
     table: vector(table),
-    below: @v128.i8x16_splat(below.to_byte()),
-    head: @v128.i8x16_splat((if head { starts[1] } else { 0 }).to_byte()),
-    at: @v128.i8x16_splat(
+    below: @simd.i8x16_splat(below.to_byte()),
+    head: @simd.i8x16_splat((if head { starts[1] } else { 0 }).to_byte()),
+    at: @simd.i8x16_splat(
       (if tail > 0 { starts[tail] } else { offsets[0] }).to_byte(),
     ),
-    base: @v128.i8x16_splat(offsets[0].to_byte()),
-    step: @v128.i8x16_splat(
+    base: @simd.i8x16_splat(offsets[0].to_byte()),
+    step: @simd.i8x16_splat(
       ((if tail > 0 { offsets[tail] - offsets[0] } else { 0 }) & 0xFF).to_byte(),
     ),
-    one: @v128.i8x16_splat(1),
-    fifteen: @v128.i8x16_splat(15),
+    one: @simd.i8x16_splat(1),
+    fifteen: @simd.i8x16_splat(15),
     tail_single: runs == tail + 1,
     shape,
   })
@@ -175,25 +175,25 @@ fn name_of(
   tail_single : Bool,
 ) -> V128 {
   match shape {
-    Constant => @v128.i8x16_add(fields, base)
+    Constant => @simd.i8x16_add(fields, base)
     Two =>
-      @v128.i8x16_add(
-        @v128.i8x16_add(fields, base),
-        @v128.v128_and_(@v128.i8x16_ge_u(fields, at), step),
+      @simd.i8x16_add(
+        @simd.i8x16_add(fields, base),
+        @simd.v128_and_(@simd.i8x16_ge_u(fields, at), step),
       )
     Table => {
       let class = if tail_single {
-        @v128.v128_or_(
-          @v128.v128_and_(@v128.i8x16_ge_u(fields, at), one),
-          @v128.v128_and_(@v128.i8x16_lt_u(fields, head), fifteen),
+        @simd.v128_or_(
+          @simd.v128_and_(@simd.i8x16_ge_u(fields, at), one),
+          @simd.v128_and_(@simd.i8x16_lt_u(fields, head), fifteen),
         )
       } else {
-        @v128.v128_or_(
-          @v128.i8x16_sub_sat_u(fields, below),
-          @v128.v128_and_(@v128.i8x16_lt_u(fields, head), fifteen),
+        @simd.v128_or_(
+          @simd.i8x16_sub_sat_u(fields, below),
+          @simd.v128_and_(@simd.i8x16_lt_u(fields, head), fifteen),
         )
       }
-      @v128.i8x16_add(fields, @v128.i8x16_swizzle(table, class))
+      @simd.i8x16_add(fields, @simd.i8x16_swizzle(table, class))
     }
   }
 }
